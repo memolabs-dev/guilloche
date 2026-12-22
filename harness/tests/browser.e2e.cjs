@@ -636,6 +636,8 @@ test('playground navigation wave: real accordion, slider, route tabs and dropdow
 
             await page.goto(BASE + '/components/slider', { waitUntil: 'networkidle' });
             await page.locator('#pg-value').fill('70');
+            // Leaving the field refreshes the preview: do it now, not when the slider takes focus.
+            await page.locator('#pg-value').blur();
             await page.locator('.ds__playground-preview input.ui-slider__input[value="70"]').waitFor({state:'attached'});
             await page.selectOption('#pg-step', '10');
             await page.locator('.ds__playground-preview input.ui-slider__input[step="10"]').waitFor({state:'attached'});
