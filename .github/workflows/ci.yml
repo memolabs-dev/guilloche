@@ -112,7 +112,7 @@ jobs:
       - name: Dépendances CSS, Playwright et Chromium
         run: |
           npm install -g sass@1.106.1
-          npm install --no-save --no-package-lock @playwright/test@1.56.1
+          npm install --no-save --no-package-lock @playwright/test@1.65.1
           npx playwright install --with-deps chromium
       - name: Installer et compiler le harnais Symfony
         run: |
